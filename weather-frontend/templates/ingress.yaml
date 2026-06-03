@@ -1,0 +1,72 @@
+{{- if .Values.ingress.enabled -}}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ include "weather-frontend.fullname" . }}
+  labels:
+    {{- include "weather-frontend.labels" . | nindent 4 }}
+  annotations:
+    {{- if .Values.ingress.className }}
+    kubernetes.io/ingress.class: {{ .Values.ingress.className | quote }}
+    {{- end }}
+    {{- with .Values.ingress.annotations }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+spec:
+  {{- if .Values.ingress.className }}
+  ingressClassName: {{ .Values.ingress.className | quote }}
+  {{- end }}
+  rules:
+    {{- if .Values.ingress.hosts }}
+    {{- range .Values.ingress.hosts }}
+    - host: {{ .host | quote }}
+      http:
+        paths:
+          - path: /countries
+            pathType: Prefix
+            backend:
+              service:
+                name: countries-api
+                port:
+                  number: 5001
+          - path: /weather
+            pathType: Prefix
+            backend:
+              service:
+                name: weather-backend-server
+                port:
+                  number: 5000
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ include "weather-frontend.fullname" $ }}
+                port:
+                  number: {{ $.Values.service.port }}
+    {{- end }}
+    {{- else }}
+    - http:
+        paths:
+          - path: /countries
+            pathType: Prefix
+            backend:
+              service:
+                name: countries-api
+                port:
+                  number: 5001
+          - path: /weather
+            pathType: Prefix
+            backend:
+              service:
+                name: weather-backend-server
+                port:
+                  number: 5000
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ include "weather-frontend.fullname" . }}
+                port:
+                  number: {{ .Values.service.port }}
+    {{- end }}
+{{- end }}

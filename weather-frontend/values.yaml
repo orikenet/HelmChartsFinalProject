@@ -18,3 +18,10 @@ appConfig:
   weatherApi: "http://localhost:5000/weather"
 
 resources: {}
+
+ingress:
+  enabled: false
+  className: "nginx"
+  annotations: {}
+  hosts: []
+
