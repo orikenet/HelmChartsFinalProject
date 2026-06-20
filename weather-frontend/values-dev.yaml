@@ -7,12 +7,12 @@ image:
   containerPort: 8000
 
 service:
-  type: NodePort
+  type: ClusterIP
   port: 8000
 
 appConfig:
   locationsApi: "/countries"
-  weatherApi: "/weather"
+  weatherApi: "/weather"```
 
 ingress:
   enabled: true
