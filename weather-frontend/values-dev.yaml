@@ -12,7 +12,7 @@ service:
 
 appConfig:
   locationsApi: "/countries"
-  weatherApi: "/weather"```
+  weatherApi: "/weather"
 
 ingress:
   enabled: true
