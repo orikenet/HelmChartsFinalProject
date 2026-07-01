@@ -14,8 +14,8 @@ service:
   port: 8000
 
 appConfig:
-  locationsApi: "http://localhost:5001/countries"
-  weatherApi: "http://localhost:5000/weather"
+  locationsApi: "/countries"
+  weatherApi: "/weather"
 
 resources: {}
 
@@ -24,4 +24,3 @@ ingress:
   className: "nginx"
   annotations: {}
   hosts: []
-
